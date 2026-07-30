@@ -1,27 +1,20 @@
-# LinkedIn Potansiyel Müşteri Analiz ve Skorlama Platformu (LeadIntel Pro)
+# 🎯 LeadIntel Pro - LinkedIn B2B Potansiyel Müşteri Analiz, Skorlama ve CRM Entegrasyon Platformu
 
-Bu proje; LinkedIn üzerinden potansiyel müşteri adaylarının (leads) otomatik olarak toplanması, veritabanına kaydedilmesi, yapay zeka tabanlı skorlama algoritmalarıyla önceliklendirilmesi ve CRM sistemlerine entegrasyonunu sağlayan **4 aşamalı uçtan uca bir otomasyon pipeline'ı** ve **FastAPI tabanlı yönetim paneli** sunar.
+![Python](https://img.shields.io/badge/Python-3.13-blue.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)
+![Database](https://img.shields.io/badge/SQLite-Database-orange.svg)
+![Architecture](https://img.shields.io/badge/Architecture-4--Stage%20Pipeline-purple.svg)
 
-## 🚀 Proje Mimarısı & 4 Aşama
+**LeadIntel Pro**, LinkedIn üzerindeki potansiyel B2B müşteri adaylarının (leads) ve firma profillerinin otomatik olarak toplanması, veri madenciliği yöntemleriyle temizlenip ilişkisel veritabanına aktarılması, kural ve ağırlıklı skorlama algoritmalarıyla analiz edilmesi ve elde edilen yüksek değerli müşterilerin kurumsal CRM sistemlerine (HubSpot, Salesforce vb.) entegrasyon için dönüştürülmesini sağlayan **uçtan uca bir B2B Veri İşleme Boru Hattı (Data Pipeline)** sistemidir.
 
- projenin temel çalışma mantığı aşağıdaki 4 ana modülden oluşmaktadır:
+---
 
-1. **Aşama 1 (Scraping):** `stage1_scraper.py` — Belirlenen unvan ve kriterlere göre LinkedIn üzerindeki profilleri toplar ve ham veri olarak kaydeder.
-2. **Aşama 2 (Veri Analizi & DB):** `stage2_analysis.py` — Toplanan profilleri temizler, yapısını düzenler ve SQLite veritabanına aktarır.
-3. **Aşama 3 (Skorlama):** `stage3_scoring.py` — Aday profillerini karar verici pozisyon, firma ölçeği ve sektör kriterlerine göre 0-100 arasında puanlandırır.
-4. **Aşama 4 (CRM Entegrasyonu):** `stage4_crm_integration.py` — Yüksek puanlı müşteri adaylarını otomatik olarak CRM payload'una dönüştürür ve entegrasyonu tamamlar.
+## 💡 Neden Bu Proje? (Mimari Yaklaşım)
 
-## 🛠️ Teknolojiler & Kütüphaneler
+Pazarlama ve satış süreçlerinde ham veri tek başına anlam ifade etmez. Bu platform, ham web verisini işlenebilir ticari istihbarata dönüştüren bir **Enterprise Middleware (Ara Yazılım)** olarak tasarlanmıştır. Sıfırdan karmaşık bir CRM paneli inşa etmek yerine, kurumsal CRM sistemlerinin REST API standartlarına tam uyumlu bir veri dönüşüm hattı (`CRM Payload Architecture`) sunar.
 
-* **Backend:** Python 3.13, FastAPI, Uvicorn
-* **Frontend / UI:** HTML5, Tailwind CSS, FontAwesome, Jinja2 Templates
-* **Veritabanı:** SQLite
-* **Veri İşleme:** JSON, SQL, Python Standard Libraries
+---
 
-## 💻 Kurulum ve Çalıştırma
+## 📐 Sistem ve İş Akışı (4-Stage Pipeline Architecture)
 
-1. Repoyu klonlayın:
-   ```bash
-   git clone [https://github.com/Sevim-nur/linkedin-lead-project.git](https://github.com/Sevim-nur/linkedin-lead-project.git)
-   cd linkedin-lead-project
-   
+Sistem, modüler ve sürdürülebilir bir mimari için **4 Ana Aşama (Stage)** halinde tasarlanmıştır:

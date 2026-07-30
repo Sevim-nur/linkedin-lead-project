@@ -1,0 +1,16 @@
+[
+    {
+        "lead_id": 2,
+        "full_name": "Ayşe Kaya",
+        "title": "Information Security Manager",
+        "company_name": "Fırat Bilişim",
+        "score": 100.0
+    },
+    {
+        "lead_id": 1,
+        "full_name": "Ahmet Yılmaz",
+        "title": "Senior Cyber Security Analyst",
+        "company_name": "Prodrom Teknolojileri",
+        "score": 91.25
+    }
+]

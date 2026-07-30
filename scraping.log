@@ -1,0 +1,8 @@
+2026-07-29 14:37:48,287 - INFO - Tarama baþlatýldý. Parametreler: {'keyword': 'Siber Güvenlik Uzmaný', 'location': 'Ýstanbul', 'target_count': 20}
+2026-07-29 14:37:49,093 - INFO - Arama simülasyonu çalýþtýrýlýyor...
+2026-07-29 14:37:53,766 - INFO - Toplam 3 ham kayýt toplandý.
+2026-07-29 14:37:53,936 - INFO - Deduplication tamamlandý. Mükerrer temizlendi: 1 adet.
+2026-07-29 14:37:53,938 - INFO - Ýþlem baþarýyla sona erdi.
+2026-07-29 14:49:27,763 - INFO - Aþama 2: Firma analizi ve veritabaný kaydý baþarýyla tamamlandý.
+2026-07-29 14:52:02,211 - INFO - Aþama 3: Müþteri skorlama baþarýyla tamamlandý.
+2026-07-29 14:58:02,274 - INFO - Aþama 4 tamamlandý. Toplam 0 kayýt CRM'e aktarýldý.

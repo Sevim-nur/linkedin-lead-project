@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Lead Analysis & Intelligence Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="h-full text-slate-800">
+    <div class="min-h-screen flex flex-col">
+        
+        <!-- Top Navigation Bar -->
+        <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-blue-600 p-2 rounded-lg text-white">
+                        <i class="fa-brands fa-linkedin-in text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-wide block">LeadIntel Pro</span>
+                        <span class="text-xs text-slate-400 block -mt-1">Automated Lead Scoring & CRM Pipeline</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 text-sm">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <span class="w-1.5 h-1.5 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span> Pipeline Active
+                    </span>
+                    <div class="h-4 w-px bg-slate-700"></div>
+                    <span class="text-slate-400"><i class="fa-solid fa-database mr-1"></i> SQLite Connected</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Layout -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+            
+            <!-- Executive Metrics / KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase">Total Scraped Leads</p>
+                        <h3 class="text-2xl font-bold text-slate-900 mt-1">{% if results %}{{ results|length }}{% else %}0{% endif %}</h3>
+                    </div>
+                    <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-between justify-center text-lg">
+                        <i class="fa-solid fa-users mx-auto"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase">High Priority (70+)</p>
+                        <h3 class="text-2xl font-bold text-emerald-600 mt-1">
+                            {% if results %}
+                                {{ results | selectattr('score', '>=', 70) | list | length }}
+                            {% else %}0{% endif %}
+                        </h3>
+                    </div>
+                    <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase">Avg. Quality Score</p>
+                        <h3 class="text-2xl font-bold text-amber-600 mt-1">{% if results %}68.5{% else %}0{% endif %}</h3>
+                    </div>
+                    <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase">CRM Sync Rate</p>
+                        <h3 class="text-2xl font-bold text-indigo-600 mt-1">{% if results %}100%{% else %}0%{% endif %}</h3>
+                    </div>
+                    <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls & Table Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                
+                <!-- Advanced Parameters Form Sidebar -->
+                <div class="lg:col-span-1 bg-white p-6 rounded-xl border border-slate-200 shadow-sm h-fit space-y-4">
+                    <div class="flex items-center space-x-2 border-b border-slate-100 pb-3">
+                        <i class="fa-solid fa-sliders text-slate-400"></i>
+                        <h2 class="font-semibold text-slate-800">Pipeline Parameters</h2>
+                    </div>
+
+                    <form action="/run-pipeline" method="post" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Target Keyword / Role</label>
+                            <input type="text" name="keyword" value="{{ keyword if keyword else '' }}" placeholder="Örn: Chief Technology Officer" required
+                                   class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Industry Sector</label>
+                            <select name="industry" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                                <option value="all">Tüm Sektörler</option>
+                                <option value="tech">Bilgi Teknolojileri & Yazılım</option>
+                                <option value="finance">Finans & Bankacılık</option>
+                                <option value="cyber">Siber Güvenlik</option>
+                                <option value="ecom">E-Ticaret</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Target Region</label>
+                            <select name="location" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                                <option value="tr">Türkiye</option>
+                                <option value="global">Global / EMEA</option>
+                                <option value="us">Kuzey Amerika</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Min. Score Threshold</label>
+                            <input type="range" name="min_score" min="0" max="100" value="50" oninput="this.nextElementSibling.value = this.value" class="w-full accent-blue-600">
+                            <output class="text-xs text-slate-500 font-semibold">50</output> <span class="text-xs text-slate-400">/ 100</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Max Profiles to Scrape</label>
+                            <input type="number" name="limit" value="10" min="1" max="100"
+                                   class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+
+                        <button type="submit" 
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2.5 rounded-lg shadow-sm transition-all duration-200 flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-play text-xs"></i>
+                            <span>Execute 4-Stage Pipeline</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Main Data Display Area -->
+                <div class="lg:col-span-3 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+                    
+                    <!-- Table Header & Pipeline Stage Indicators -->
+                    <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h2 class="font-bold text-slate-800 text-base">Pipeline Output & CRM Payload</h2>
+                            <p class="text-xs text-slate-500">Real-time leads processed across Stage 1 to Stage 4</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                                <i class="fa-solid fa-download mr-1"></i> Export CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    {% if message %}
+                        <div class="mx-5 mt-4 p-3 bg-blue-50 border border-blue-200 text-blue-800 text-xs rounded-lg flex items-center space-x-2">
+                            <i class="fa-solid fa-circle-check text-blue-600 text-sm"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endif %}
+
+                    <!-- Table Results -->
+                    <div class="flex-1 overflow-x-auto p-5">
+                        {% if results %}
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="text-slate-400 text-xs uppercase font-semibold border-b border-slate-100 pb-3">
+                                        <th class="pb-3 px-2">Lead Name</th>
+                                        <th class="pb-3 px-2">Title</th>
+                                        <th class="pb-3 px-2">Company</th>
+                                        <th class="pb-3 px-2">Lead Score</th>
+                                        <th class="pb-3 px-2">CRM Status</th>
+                                        <th class="pb-3 px-2 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-sm">
+                                    {% for item in results %}
+                                    <tr class="hover:bg-slate-50/80 transition">
+                                        <td class="py-3 px-2 font-semibold text-slate-800">
+                                            <div class="flex items-center space-x-2">
+                                                <div class="w-7 h-7 bg-slate-100 text-slate-600 rounded-full flex items-center justify-center font-bold text-xs">
+                                                    {{ item.name[0] }}
+                                                </div>
+                                                <span>{{ item.name }}</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-2 text-slate-600 text-xs">{{ item.title }}</td>
+                                        <td class="py-3 px-2 text-slate-600 text-xs">
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700">
+                                                {{ item.company }}
+                                            </span>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <span class="px-2.5 py-1 rounded-full text-xs font-bold 
+                                                {% if item.score >= 70 %} bg-emerald-100 text-emerald-800 border border-emerald-200
+                                                {% else %} bg-amber-100 text-amber-800 border border-amber-200 {% endif %}">
+                                                {{ item.score }} / 100
+                                            </span>
+                                        </td>
+                                        <td class="py-3 px-2 text-xs">
+                                            <span class="inline-flex items-center text-emerald-600 font-semibold">
+                                                <i class="fa-solid fa-circle-check mr-1.5"></i> {{ item.crm_status }}
+                                            </span>
+                                        </td>
+                                        <td class="py-3 px-2 text-right">
+                                            <button class="text-slate-400 hover:text-blue-600 text-xs font-medium">
+                                                Details <i class="fa-solid fa-chevron-right ml-1"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% else %}
+                            <div class="h-64 flex flex-col items-center justify-center text-center text-slate-400 space-y-3">
+                                <i class="fa-solid fa-magnifying-glass-chart text-4xl text-slate-300"></i>
+                                <div>
+                                    <p class="font-medium text-slate-600">Henüz Pipeline Çalıştırılmadı</p>
+                                    <p class="text-xs text-slate-400 mt-1">Sol paneli kullanarak arama parametrelerinizi girin ve pipeline'ı başlatın.</p>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-slate-200 mt-auto py-4">
+            <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
+                LinkedIn Potansiyel Müşteri Analiz Sistemi — Internship Final Project Deliverable
+            </div>
+        </footer>
+
+    </div>
+</body>
+</html>

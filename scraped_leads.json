@@ -1,0 +1,18 @@
+[
+    {
+        "full_name": "Ahmet Yılmaz",
+        "title": "Senior Cyber Security Analyst",
+        "company_name": "Prodrom Teknolojileri",
+        "location": "İstanbul, Türkiye",
+        "profile_url": "https://www.linkedin.com/in/ahmet-yilmaz-demo1",
+        "scraped_at": "2026-07-29 14:37:49.094361"
+    },
+    {
+        "full_name": "Ayşe Kaya",
+        "title": "Information Security Manager",
+        "company_name": "Fırat Bilişim",
+        "location": "İstanbul, Türkiye",
+        "profile_url": "https://www.linkedin.com/in/ayse-kaya-demo2",
+        "scraped_at": "2026-07-29 14:37:49.094359"
+    }
+]

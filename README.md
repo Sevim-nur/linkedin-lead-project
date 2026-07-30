@@ -1,11 +1,11 @@
-# 🎯 LeadIntel Pro - LinkedIn B2B Potansiyel Müşteri Analiz, Skorlama ve CRM Entegrasyon Platformu
+# 🎯 LeadIntel Pro - B2B Potansiyel Müşteri Analiz, Skorlama ve CRM Entegrasyon Platformu
 
 ![Python](https://img.shields.io/badge/Python-3.13-blue.svg)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)
 ![Database](https://img.shields.io/badge/SQLite-Database-orange.svg)
 ![Architecture](https://img.shields.io/badge/Architecture-4--Stage%20Pipeline-purple.svg)
 
-**LeadIntel Pro**, LinkedIn üzerindeki potansiyel B2B müşteri adaylarının (leads) ve firma profillerinin otomatik olarak toplanması, veri madenciliği yöntemleriyle temizlenip ilişkisel veritabanına aktarılması, kural ve ağırlıklı skorlama algoritmalarıyla analiz edilmesi ve elde edilen yüksek değerli müşterilerin kurumsal CRM sistemlerine (HubSpot, Salesforce vb.) entegrasyon için dönüştürülmesini sağlayan **uçtan uca bir B2B Veri İşleme Boru Hattı (Data Pipeline)** sistemidir.
+**LeadIntel Pro**, LinkedIn üzerindeki B2B potansiyel müşteri adaylarının (leads) ve firma profillerinin otomatik olarak toplanması, veri madenciliği yöntemleriyle temizlenip ilişkisel veritabanına aktarılması, kural ve ağırlıklı skorlama algoritmalarıyla analiz edilmesi ve elde edilen yüksek değerli müşterilerin kurumsal CRM sistemlerine (HubSpot, Salesforce vb.) entegrasyonu için dönüştürülmesini sağlayan **uçtan uca bir B2B Veri İşleme Boru Hattı (Data Pipeline)** sistemidir.
 
 ---
 
@@ -18,3 +18,19 @@ Pazarlama ve satış süreçlerinde ham veri tek başına anlam ifade etmez. Bu 
 ## 📐 Sistem ve İş Akışı (4-Stage Pipeline Architecture)
 
 Sistem, modüler ve sürdürülebilir bir mimari için **4 Ana Aşama (Stage)** halinde tasarlanmıştır:
+
+```text
+[ LinkedIn / Web ] ──(Stage 1: Scraping)──> [ Ham Veri (scraped_leads.json) ]
+                                                      │
+                                             (Stage 2: ETL & Analysis)
+                                                      ▼
+[ REST API / Web UI ] ◄──(Stage 3: Scoring)─── [ SQLite Veritabanı (leads_database.db) ]
+           │                                          │
+    (High Score Leads)                         (Qualifying Leads)
+           │                                          │
+           └─────────────(Stage 4: CRM Integration)───┘
+                                  │
+                                  ▼
+                [ CRM JSON Payloads (priority_leads.json) ]
+                                  │
+                 (Salesforce / HubSpot API Ready)
